@@ -20,7 +20,7 @@
 Summary:	User space components of the Ceph file system
 Name:		ceph
 Version:	22.0.0
-Release:	1
+Release:	2
 License:	GPLv2
 Group:		System/Base
 Url:		https://ceph.com
@@ -92,7 +92,8 @@ BuildRequires:	pkgconfig(lua)
 # RGW POSIX backend requires LMDB.
 BuildRequires:	pkgconfig(lmdb)
 # Jaeger tracing is on by default and links system Thrift.
-BuildRequires:	pkgconfig(thrift)
+# 0.25.0 renames the SONAME to libthrift-0.25.0.so.
+BuildRequires:	pkgconfig(thrift) >= 0.25.0
 # nasm builds the ISA-L assembly. yasm is not a substitute.
 BuildRequires:	nasm
 # Bundled ISA-L runs autoreconf. slibtoolize stands in for libtoolize.
