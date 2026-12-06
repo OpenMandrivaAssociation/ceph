@@ -5,6 +5,10 @@
 # Altra reports 160 CPUs. make -j160 is SIGKILL'd around 46% (684180).
 %global _smp_ncpus_max 32
 %endif
+%ifarch znver1
+# -j32 SIGKILL'd cc1plus on the large translation units (712546).
+%global _smp_ncpus_max 8
+%endif
 
 %define maj0 0
 %define major 1
