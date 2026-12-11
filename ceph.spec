@@ -24,7 +24,7 @@
 Summary:	User space components of the Ceph file system
 Name:		ceph
 Version:	22.0.0
-Release:	2
+Release:	3
 License:	GPLv2
 Group:		System/Base
 Url:		https://ceph.com
