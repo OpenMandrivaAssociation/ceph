@@ -1,0 +1,29 @@
+From: Bernhard Rosenkränzer <bero@lindev.ch>
+Subject: Link Boost.Charconv for Boost.JSON 1.93
+
+Boost.JSON 1.93's serializer header calls boost::charconv::to_chars.
+That symbol is in libboost_charconv, and a consumer .o that includes
+the header has to link it. ceph-exporter hits this from
+DaemonMetricCollector.cc.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -871,7 +871,7 @@
+ # Boost::thread depends on Boost::atomic, so list it explicitly.
+ set(BOOST_COMPONENTS
+   atomic chrono headers thread regex random program_options date_time
+-  iostreams context coroutine url)
++  iostreams context coroutine url charconv)
+ set(BOOST_HEADER_COMPONENTS container)
+ 
+ if(WITH_MGR)
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -620,6 +620,7 @@
+   Boost::program_options
+   Boost::date_time
+   Boost::iostreams
++  Boost::charconv
+   ${FMT_LIB}
+   ${BLKID_LIBRARIES}
+   ${Backtrace_LIBRARIES}

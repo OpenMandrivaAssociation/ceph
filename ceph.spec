@@ -45,6 +45,8 @@ Patch4:		0005-rgw-public-boost-url.patch
 # fusestore and bundled BLAKE3 were shared but not installed (684237).
 Patch5:		0006-fusestore-static-library.patch
 Patch6:		0007-blake3-static-library.patch
+# Boost.JSON 1.93 calls boost::charconv::to_chars from a header.
+Patch7:		0008-boost-json-charconv.patch
 # dropped (no longer applies): Patch1:		ceph-12.2.0-use-provided-cpu-flag-values.patch
 # dropped (no longer applies): Patch2:		ceph-14.2.0-cflags.patch
 # dropped (no longer applies): Patch4:		ceph-14.2.0-cython-0.29.patch
