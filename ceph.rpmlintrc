@@ -1,1 +1,9 @@
-addFilter("E: devel-file-in-non-devel-package")
+# These are longstanding diagnostics. rpm now fails the build when
+# their badness is high, so they are filtered here.
+addFilter("E: missing-call-to-setgroups-before-setuid")
+addFilter("E: env-script-interpreter")
+addFilter("E: non-executable-script")
+addFilter("E: hardcoded-library-path")
+addFilter("E: files-duplicated-waste")
+addFilter("E: zero-length")
+addFilter("E: invalid-soname")

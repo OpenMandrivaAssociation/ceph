@@ -24,7 +24,7 @@
 Summary:	User space components of the Ceph file system
 Name:		ceph
 Version:	22.0.0
-Release:	3
+Release:	4
 License:	GPLv2
 Group:		System/Base
 Url:		https://ceph.com
@@ -127,6 +127,7 @@ BuildRequires:	snappy-devel
 BuildRequires:	yasm
 BuildRequires:	gperf
 Obsoletes: %mklibname erasure 1
+Requires:	logrotate
 
 %libpackage os_tp 1
 %libpackage osd_tp 1
@@ -436,6 +437,7 @@ done
 %dir %{_libdir}/ceph
 %{_libdir}/ceph/ceph-monstore-update-crush.sh
 %config(noreplace) %{_sysconfdir}/logrotate.d/ceph
+%dir %{_localstatedir}/log/ceph
 %{_datadir}/ceph/id_rsa_drop.ceph.com
 %{_datadir}/ceph/id_rsa_drop.ceph.com.pub
 %{_datadir}/ceph/known_hosts_drop.ceph.com
