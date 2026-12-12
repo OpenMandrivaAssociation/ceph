@@ -316,6 +316,8 @@ fi
 
 rm -f %{buildroot}%{_docdir}/ceph/sample.ceph.conf
 install -m 0644 -D src/logrotate.conf %{buildroot}%{_sysconfdir}/logrotate.d/ceph
+# The log directory is not created by the install, and rpm rejects a %dir that is missing.
+mkdir -p %{buildroot}%{_localstatedir}/log/ceph
 
 # udev rules
 mkdir -p %{buildroot}%{_udevrulesdir}
