@@ -1,3 +1,4 @@
+setBadness("unused-rpmlintrc-filter", 0)
 # These are longstanding diagnostics. rpm now fails the build when
 # their badness is high, so they are filtered here.
 addFilter("E: missing-call-to-setgroups-before-setuid")
